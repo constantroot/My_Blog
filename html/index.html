@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ConstRoot, le carnet de bord d'un étudiant à 42 Paris : programmation, Linux et retours d'expérience.">
+  <title>ConstRoot — Blog informatique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="ConstRoot — accueil">
+        <span class="brand-mark">&gt;_</span>
+        <span>ConstRoot</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="main-navigation" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="index.html" aria-current="page">Accueil</a></li>
+          <li><a class="nav-link" href="articles.html">Articles</a></li>
+          <li><a class="nav-link" href="apropos.html">À propos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Code - OS - Connectivité - Laboratoire</p>
+        <h1 id="hero-title">Apprendre.<br><span>Comprendre. Construire.</span></h1>
+        <p class="hero-description">Bienvenue sur ConstRoot, un espace dédié à l'exploration des technologies informatiques. Du développement à la cybersécurité, en passant par Linux, le cloud et l'intelligence artificielle, j'y explore, expérimente et partage ce que j'apprends.</p>
+        <div class="hero-actions">
+          <a class="hero-button" href="articles.html">Lire les articles</a>
+          <a class="text-link" href="apropos.html">Pourquoi ce blog et qui suis-je ?</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-section" aria-labelledby="featured-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Premier article</p>
+          <h2 id="featured-title">Pourquoi j’ai créé ConstRoot</h2>
+        </div>
+        <span class="article-count">01 / Parcours</span>
+      </div>
+      <div class="featured-card">
+        <div class="featured-index" aria-hidden="true">&gt;_</div>
+        <div class="featured-copy">
+          <p class="card-category">Article • Présentation · 5 min de lecture</p>
+          <h3>Écrire pour mieux comprendre</h3>
+          <p>Écrire pour mieux comprendre, apprendre pour aller plus loin et partager pour transmettre. Découvrez l’envie derrière ConstRoot et les sujets que j’y explorerai.</p>
+          <a class="article-link" href="articles.html#pourquoi-constroot">Lire l’article</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="topics-section" aria-labelledby="topics-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Le carnet de bord</p>
+          <h2 id="topics-title">Ce que j'explore ou souhaite explorer</h2>
+        </div>
+        <a class="section-link" href="articles.html">Tous les articles</a>
+      </div>
+      <div class="topic-grid">
+        <article class="topic-card">
+          <div class="topic-card-header">
+            <span class="topic-icon" aria-hidden="true">01</span>
+            <span class="topic-label">Code</span>
+          </div>
+          <h3>Programmation</h3>
+          <p>Langages, algorithmes et bonnes pratiques au fil de mes projets et exercices.</p>
+        </article>
+        <article class="topic-card">
+          <div class="topic-card-header">
+            <span class="topic-icon" aria-hidden="true">02</span>
+            <span class="topic-label">OS</span>
+          </div>
+          <h3>Systèmes et Linux</h3>
+          <p>Shell, administration, processus et fonctionnement des systèmes d’exploitation.</p>
+        </article>
+        <article class="topic-card">
+          <div class="topic-card-header">
+            <span class="topic-icon" aria-hidden="true">03</span>
+            <span class="topic-label">Connectivité</span>
+          </div>
+          <h3>Réseaux & Infrastructure</h3>
+          <p>Protocoles, architecture réseau, services, cloud et déploiement d’infrastructures.</p>
+        </article>
+        <article class="topic-card">
+          <div class="topic-card-header">
+            <span class="topic-icon" aria-hidden="true">04</span>
+            <span class="topic-label">Laboratoire</span>
+          </div>
+          <h3>Expérimentations & Projets</h3>
+          <p>Prototypes, tests techniques, projets personnels et retours d’expérience concrets.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-about" aria-labelledby="home-about-title">
+      <div>
+        <p class="section-kicker">Derrière ConstRoot</p>
+        <h2 id="home-about-title">Un espace pour apprendre</h2>
+      </div>
+      <div>
+        <p>Je documente mon cheminement en informatique : les notions qui prennent du temps, les découvertes utiles et les leçons tirées des projets.</p>
+        <a class="article-link" href="apropos.html">En savoir plus</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">&gt;_</span>
+      <span>ConstRoot</span>
+    </a>
+    <p>© 2026 ConstRoot · Apprendre chaque jour.</p>
+  </footer>
+  <script src="../js/script.js"></script>
+</body>
+</html>
