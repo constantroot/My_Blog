@@ -1,3 +1,4 @@
+/* Définition des différentes couleurs */
 :root {
         --ink: #101619;
         --paper: #f4f2ed;
@@ -6,7 +7,9 @@
         --muted: #697176;
         --line: #d9ddd8;
 }
+/* Fin de la définition des couleurs */
 
+/* Styles de base */
 * {
         margin: 0;
         padding: 0;
@@ -30,7 +33,9 @@ a {
         color: inherit;
         text-decoration: none;
 }
+/* Fin des styles de base */
 
+/* Styles pour l'en-tête du site */
 .site-header {
         position: fixed;
         top: 0;
@@ -112,7 +117,9 @@ a {
 .nav-link.active {
         color: var(--white);
 }
+/* Fin des styles pour l'en-tête du site */
 
+/* Styles pour la section héro */
 .hero {
         position: relative;
         min-height: 540px;
@@ -197,7 +204,9 @@ a {
         transform: translateY(-3px);
         background: #b5ff58;
 }
+/* Fin des styles pour la section héro */
 
+/* Styles pour les titres de section */
 .section-heading {
         display: flex;
         align-items: flex-end;
@@ -214,10 +223,11 @@ a {
 }
 
 .section-heading h2 {
-        font-size: clamp(2.2rem, 4vw, 4rem);
+        font-size: clamp(2rem, 4vw, 2.5rem);
         line-height: 1;
         letter-spacing: -0.055em;
 }
+/* Fin des styles pour les titres de section */
 
 .article-count {
         color: var(--muted);
@@ -249,6 +259,7 @@ a {
         font-size: 0.78rem;
 }
 
+/* Adaptation générale pour tablettes */
 @media (max-width: 800px) {
         body {
                 padding-top: 72px;
@@ -282,6 +293,7 @@ a {
 
 }
 
+/* Adaptation supplémentaire pour petits écrans */
 @media (max-width: 520px) {
         .brand {
                 font-size: 0.92rem;
@@ -312,7 +324,9 @@ a {
                 gap: 16px;
         }
 }
+/* Fin de l’adaptation pour tablettes */
 
+/* Styles pour les liens de navigation */
 .nav-link::after {
         content: "";
         position: absolute;
@@ -331,7 +345,9 @@ a {
         transform: scaleX(1);
         transform-origin: left;
 }
+/* Fin des styles pour les liens de navigation */
 
+/* Styles pour les animations de révélation */
 .reveal-ready .reveal {
         opacity: 0;
         transform: translateY(24px);
@@ -344,7 +360,9 @@ a {
         opacity: 1;
         transform: translateY(0);
 }
+/* Fin des styles pour les animations de révélation */
 
+/* Animation pour l'entrée de la section héro */
 @keyframes hero-enter {
         from {
                 opacity: 0;
@@ -355,7 +373,9 @@ a {
                 transform: translateY(0);
         }
 }
+/* Fin des styles pour l'animation d'entrée de la section héro */
 
+/* Liens d’action et liens textuels de l’accueil */
 .hero-actions {
         display: flex;
         align-items: center;
@@ -383,6 +403,7 @@ a {
         color: var(--green);
 }
 
+/* Conteneurs larges communs aux sections du site */
 .featured-section,
 .topics-section,
 .home-about,
@@ -407,6 +428,7 @@ a {
         color: var(--white);
 }
 
+/* Cercle graphique utilisé dans l’article mis en avant */
 .featured-index {
         display: grid;
         width: 124px;
@@ -446,6 +468,7 @@ a {
         color: var(--green);
 }
 
+/* Section thématique de la page d’accueil */
 .topics-section {
         padding-top: 86px;
 }
@@ -454,41 +477,66 @@ a {
         color: var(--ink);
 }
 
+/* Grille des thématiques : trois cartes sur une ligne, puis deux cartes sur la suivante */
 .topic-grid,
 .about-pillars {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 16px;
 }
 
 .topic-card,
 .pillar-card {
         min-height: 220px;
         padding: 28px 30px;
-        border-right: 1px solid var(--line);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.42);
+        transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
 .topic-card {
         display: flex;
         min-height: 260px;
         flex-direction: column;
-        border-right: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        transition: background 220ms ease, transform 220ms ease;
+        transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
-.topic-card:nth-child(2n) {
-        border-right: 0;
+.topic-card::before,
+.pillar-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 3px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 220ms ease;
 }
 
-.topic-card:nth-last-child(-n + 2) {
-        border-bottom: 0;
+.topic-card:nth-child(-n + 3),
+.pillar-card:nth-child(-n + 3) {
+        grid-column: span 2;
 }
 
-.topic-card:hover {
+.topic-card:nth-child(n + 4),
+.pillar-card:nth-child(n + 4) {
+        grid-column: span 3;
+}
+
+.topic-card:hover,
+.pillar-card:hover {
         background: var(--white);
-        transform: translateY(-4px);
+        border-color: #aab6a8;
+        box-shadow: 0 18px 38px rgba(16, 22, 25, 0.09);
+        transform: translateY(-6px);
+}
+
+.topic-card:hover::before,
+.pillar-card:hover::before {
+        transform: scaleX(1);
 }
 
 .topic-card-header {
@@ -507,7 +555,7 @@ a {
 
 .topic-card:last-child,
 .pillar-card:last-child {
-        border-right: 0;
+        border-right: 1px solid var(--line);
 }
 
 .topic-icon {
@@ -536,6 +584,7 @@ a {
         font-size: 0.9rem;
 }
 
+/* Présentation rapide du blog sur la page d’accueil */
 .home-about {
         display: grid;
         grid-template-columns: 1fr 0.8fr;
@@ -553,7 +602,7 @@ a {
 .about-cta h2,
 .coming-next h2 {
         max-width: 620px;
-        font-size: clamp(1.8rem, 4vw, 3rem);
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
         line-height: 1.08;
         letter-spacing: -0.05em;
 }
@@ -566,6 +615,7 @@ a {
         margin-top: 18px;
 }
 
+/* Bannière intérieure commune aux pages Articles et À propos */
 .page-hero {
         display: flex;
         min-height: 390px;
@@ -599,6 +649,7 @@ a {
         font-size: 1.04rem;
 }
 
+/* Blocs introductifs de la page À propos */
 .about-content {
         display: grid;
         grid-template-columns: 0.8fr 1.2fr;
@@ -620,10 +671,12 @@ a {
         margin-top: 18px;
 }
 
+/* Grille des thématiques techniques de la page À propos */
 .about-pillars {
         margin-bottom: 78px;
 }
 
+/* Carte individuelle des thématiques */
 .pillar-card {
         min-height: 210px;
 }
@@ -638,22 +691,15 @@ a {
 
 .about-topics .pillar-card {
         min-height: 230px;
-        border-bottom: 1px solid var(--line);
 }
 
-.about-topics .pillar-card:nth-child(2n) {
-        border-right: 0;
-}
-
-.about-topics .pillar-card:nth-last-child(-n + 2) {
-        border-bottom: 0;
-}
-
+/* Bloc « Pourquoi ce blog ? » */
 .about-motivation {
         padding-top: 68px;
         border-top: 1px solid var(--line);
 }
 
+/* Section présentant l’auteur */
 .about-person {
         margin-bottom: 84px;
         padding-top: 68px;
@@ -667,7 +713,7 @@ a {
 
 .person-heading h2 {
         max-width: 720px;
-        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-size: clamp(2rem, 4vw, 2.5rem);
         line-height: 1.08;
         letter-spacing: -0.05em;
 }
@@ -679,6 +725,7 @@ a {
         align-items: start;
 }
 
+/* Carte sombre contenant les informations personnelles */
 .person-card {
         padding: 30px;
         background: var(--ink);
@@ -778,6 +825,7 @@ a {
         margin-top: 18px;
 }
 
+/* Liste visuelle des centres d’intérêt */
 .person-interests {
         display: flex;
         flex-wrap: wrap;
@@ -794,6 +842,7 @@ a {
         font-size: 0.72rem;
 }
 
+/* Encadré d’appel à lire le premier article */
 .about-cta {
         color: var(--white);
         display: flex;
@@ -814,10 +863,12 @@ a {
         margin-top: 0;
 }
 
+/* Mise en page de la page des articles */
 .article-list-section {
         padding-top: 78px;
 }
 
+/* Conteneur principal du premier article */
 .story-card {
         max-width: 900px;
         margin: 0 auto;
@@ -846,7 +897,7 @@ a {
 
 .story-card > h2 {
         margin-top: 24px;
-        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-size: clamp(2rem, 5vw, 2.5rem);
         line-height: 1.05;
         letter-spacing: -0.06em;
 }
@@ -879,6 +930,7 @@ a {
         margin-top: 18px;
 }
 
+/* Section annonçant les prochains articles */
 .coming-next {
         margin-top: 72px;
         margin-bottom: 84px;
@@ -896,11 +948,13 @@ a {
         margin-top: 20px;
 }
 
+/* Indicateur visible pour la navigation au clavier */
 a:focus-visible {
         outline: 3px solid var(--green);
         outline-offset: 4px;
 }
 
+/* Adaptation générale pour écrans moyens */
 @media (max-width: 800px) {
         .featured-section,
         .topics-section,
@@ -936,6 +990,7 @@ a:focus-visible {
         }
 }
 
+/* Menu mobile, grilles en une colonne et ajustements des pages */
 @media (max-width: 600px) {
         .header-inner {
                 width: calc(100% - 28px);
@@ -1073,21 +1128,12 @@ a:focus-visible {
         .pillar-card {
                 min-height: auto;
                 padding: 24px 20px;
-                border-right: 0;
-                border-bottom: 1px solid var(--line);
+                border: 1px solid var(--line);
         }
 
-        .topic-card:nth-last-child(-n + 2) {
-                border-bottom: 1px solid var(--line);
-        }
-
-        .about-topics .pillar-card:nth-last-child(-n + 2) {
-                border-bottom: 1px solid var(--line);
-        }
-
-        .topic-card:last-child,
-        .pillar-card:last-child {
-                border-bottom: 0;
+        .topic-card:nth-child(n),
+        .pillar-card:nth-child(n) {
+                grid-column: 1;
         }
 
         .home-about {
@@ -1153,6 +1199,7 @@ a:focus-visible {
         }
 }
 
+/* Réduction des animations pour les utilisateurs qui le souhaitent */
 @media (prefers-reduced-motion: reduce) {
         html {
                 scroll-behavior: auto;
