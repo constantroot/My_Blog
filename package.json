@@ -6,7 +6,8 @@
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('_site', { recursive: true, force: true })\"",
     "build": "npm run clean && eleventy",
-    "start": "npm run build && eleventy --serve"
+    "start": "npm run build && eleventy --serve",
+    "postinstall": "eleventy"
   },
   "repository": {
     "type": "git",
