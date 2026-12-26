@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ description }}">
+  <title>{{ title }} — ConstRoot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="ConstRoot — accueil">
+        <span class="brand-mark">&gt;_</span>
+        <span>ConstRoot</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="main-navigation" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Accueil</a></li>
+          <li><a class="nav-link active" href="../articles.html" aria-current="page">Articles</a></li>
+          <li><a class="nav-link" href="../apropos.html">À propos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-page">
+    <section class="post-hero" aria-labelledby="post-title">
+      <div class="page-hero-inner">
+        <a class="post-back-link" href="../articles.html">← Tous les articles</a>
+        <p class="eyebrow">{{ category }} · ConstRoot</p>
+        <h1 id="post-title">{{ title }}</h1>
+        <p class="post-description">{{ description }}</p>
+        <div class="post-meta">
+          <time datetime="{{ date }}">{{ dateDisplay }}</time>
+          <span>{{ readingTime }}</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="post-content content-wrap">
+      <div class="article-content story-body">
+        {{ content | safe }}
+      </div>
+      <a class="article-link post-return-link" href="../articles.html">← Revenir à tous les articles</a>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="../index.html">
+      <span class="brand-mark">&gt;_</span>
+      <span>ConstRoot</span>
+    </a>
+    <p>© 2026 ConstRoot - Apprendre, Comprendre et Construire</p>
+  </footer>
+  <script src="../js/script.js"></script>
+</body>
+</html>

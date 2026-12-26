@@ -39,6 +39,10 @@ Ce dépot contient le code source du blog ConstRoot.
 
 Le projet évolue preogressivement, au même rythme que son contenu et que mon parcours informatique.
 
+## Développement
+
+Installez les dépendances avec `npm install`, puis lancez `npm start` pour prévisualiser le site sur `http://localhost:8080`. La commande `npm run build` nettoie et régénère le site dans `_site`, le dossier configuré pour le déploiement Wrangler.
+
 ## Licence
 
 Le code source de Constant est dsitribué sous licence MIT. Vous êtes libre de l'utiliser, de le modifier et de le redistribuer, dans les conditions définies par cette licence.

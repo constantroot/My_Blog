@@ -18,5 +18,10 @@ jobs:
         with:
           node-version: 22
 
+      - name: Construire le site
+        run: |
+          npm install
+          npx @11ty/eleventy
+
       - name: Valider le HTML
-        run: npx --yes html-validate "SRC/**/*.html" 
+        run: npx --yes html-validate "_site/**/*.html"
